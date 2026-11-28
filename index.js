@@ -6,14 +6,15 @@ const BOOT_GLOBAL = '__ANTIGRAVITY_PRISM_BOOT__';
 
 export const Config = Schema.object({
   enabled: Schema.boolean().default(true).volatile(),
-  palette: Schema.union(['codexDusk', 'obsidianPrism', 'tokyoNight', 'catppuccinMocha'])
-    .default('codexDusk')
+  palette: Schema.union(['obsidianPrism', 'codexDusk', 'tokyoNight', 'catppuccinMocha'])
+    .default('obsidianPrism')
     .volatile(),
   rainbowMode: Schema.union(['flow', 'static', 'headings', 'off']).default('flow').volatile(),
   rainbowVibrancy: Schema.union(['vivid', 'balanced', 'pastel']).default('balanced').volatile(),
-  rainbowStrength: Schema.number().min(20).max(100).default(60).volatile(),
-  textGlow: Schema.boolean().default(false).volatile(),
+  rainbowStrength: Schema.number().min(20).max(100).default(54).volatile(),
+  textGlow: Schema.boolean().default(true).volatile(),
   codeGlow: Schema.boolean().default(true).volatile(),
+  codeFold: Schema.boolean().default(true).volatile(),
   frostedGlass: Schema.boolean().default(true).volatile(),
   glassReveal: Schema.boolean().default(true).volatile(),
   pointerReveal: Schema.boolean().default(true).volatile(),
@@ -24,10 +25,11 @@ export const Config = Schema.object({
   ambientAurora: Schema.boolean().default(true).volatile(),
   matrixRipple: Schema.boolean().default(true).volatile(),
   composerPrismRim: Schema.boolean().default(true).volatile(),
+  velvetStream: Schema.boolean().default(true).volatile(),
   streamCursor: Schema.boolean().default(true).volatile(),
   flowSpeed: Schema.number().min(4).max(24).default(12).volatile(),
   gradientAngle: Schema.number().min(0).max(360).default(120).volatile(),
-  glowIntensity: Schema.number().min(0).max(100).default(52).volatile(),
+  glowIntensity: Schema.number().min(0).max(100).default(74).volatile(),
   showTelemetryHud: Schema.boolean().default(true).volatile(),
   showEffortSwitcher: Schema.boolean().default(true).volatile(),
   petStage: Schema.union(['aboveComposer', 'off']).default('aboveComposer').volatile(),
@@ -39,10 +41,10 @@ export const Config = Schema.object({
 });
 
 const PALETTE_BOOT_DARK_BG = {
-  codexDusk: '#161b26',
-  obsidianPrism: '#0d101b',
-  tokyoNight: '#1a1b26',
-  catppuccinMocha: '#1e1e2e',
+  obsidianPrism: '#0a0b10',
+  codexDusk: '#0e121b',
+  tokyoNight: '#141621',
+  catppuccinMocha: '#181825',
 };
 
 function readField(raw, key) {
@@ -56,7 +58,7 @@ function sanitizeConfig(raw) {
     const n = Number(v);
     return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
   };
-  const palettes = ['codexDusk', 'obsidianPrism', 'tokyoNight', 'catppuccinMocha'];
+  const palettes = ['obsidianPrism', 'codexDusk', 'tokyoNight', 'catppuccinMocha'];
   const modes = ['flow', 'static', 'headings', 'off'];
   const vibrancies = ['vivid', 'balanced', 'pastel'];
   const g = (k) => readField(raw, k);
@@ -67,12 +69,13 @@ function sanitizeConfig(raw) {
   const css = g('userCss');
   return {
     enabled: en !== undefined ? Boolean(en) : true,
-    palette: palettes.includes(pal) ? pal : 'codexDusk',
+    palette: palettes.includes(pal) ? pal : 'obsidianPrism',
     rainbowMode: modes.includes(rm) ? rm : 'flow',
     rainbowVibrancy: vibrancies.includes(rv) ? rv : 'balanced',
-    rainbowStrength: clamp(g('rainbowStrength'), 20, 100, 60),
-    textGlow: g('textGlow') !== undefined ? Boolean(g('textGlow')) : false,
+    rainbowStrength: clamp(g('rainbowStrength'), 20, 100, 54),
+    textGlow: g('textGlow') !== undefined ? Boolean(g('textGlow')) : true,
     codeGlow: g('codeGlow') !== undefined ? Boolean(g('codeGlow')) : true,
+    codeFold: g('codeFold') !== undefined ? Boolean(g('codeFold')) : true,
     frostedGlass: g('frostedGlass') !== undefined ? Boolean(g('frostedGlass')) : true,
     glassReveal: g('glassReveal') !== undefined ? Boolean(g('glassReveal')) : true,
     pointerReveal: g('pointerReveal') !== undefined ? Boolean(g('pointerReveal')) : true,
@@ -83,10 +86,11 @@ function sanitizeConfig(raw) {
     ambientAurora: g('ambientAurora') !== undefined ? Boolean(g('ambientAurora')) : true,
     matrixRipple: g('matrixRipple') !== undefined ? Boolean(g('matrixRipple')) : true,
     composerPrismRim: g('composerPrismRim') !== undefined ? Boolean(g('composerPrismRim')) : true,
+    velvetStream: g('velvetStream') !== undefined ? Boolean(g('velvetStream')) : true,
     streamCursor: g('streamCursor') !== undefined ? Boolean(g('streamCursor')) : true,
     flowSpeed: clamp(g('flowSpeed'), 4, 24, 12),
     gradientAngle: clamp(g('gradientAngle'), 0, 360, 120),
-    glowIntensity: clamp(g('glowIntensity'), 0, 100, 52),
+    glowIntensity: clamp(g('glowIntensity'), 0, 100, 74),
     showTelemetryHud: g('showTelemetryHud') !== undefined ? Boolean(g('showTelemetryHud')) : true,
     showEffortSwitcher: g('showEffortSwitcher') !== undefined ? Boolean(g('showEffortSwitcher')) : true,
     petStage: g('petStage') === 'off' ? 'off' : 'aboveComposer',
@@ -120,7 +124,7 @@ export function apply(ctx, config) {
       text: `globalThis[${JSON.stringify(BOOT_GLOBAL)}]=${serializeBootLiteral(snap)};`,
     });
     if (snap.enabled) {
-      const darkBg = PALETTE_BOOT_DARK_BG[snap.palette] || PALETTE_BOOT_DARK_BG.codexDusk;
+      const darkBg = PALETTE_BOOT_DARK_BG[snap.palette] || PALETTE_BOOT_DARK_BG.obsidianPrism;
       table.push({
         kind: 'script',
         placement: 'body',

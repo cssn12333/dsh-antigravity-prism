@@ -11,7 +11,7 @@ const codexEffort = readFileSync(join(root, 'vendor', 'codex-effort-slider.js'),
 const clientMain = readFileSync(join(root, 'src', 'client-main.js'), 'utf8');
 
 const bundle = `/* ═══════════════════════════════════════════════════════════════════════════
- *  Antigravity Prism v3.1 — Compiled DSH Client Bundle (GPL-3.0-only)
+ *  Antigravity Prism v3.2 — Compiled DSH Client Bundle (GPL-3.0-only)
  *  Integrates:
  *   - RMvdesi/obsidian-prism (dual-mascot-rig.js, vial-core.js, ripple-core.js — GPL-3.0)
  *   - Microqian2th/dsh-codex-effort-slider (MIT)

@@ -3,7 +3,7 @@
   <h1>DSH Antigravity Prism</h1>
   <p><strong>DeepSeek Harness (DSH) 原生光学棱镜主题 · WebGL2 AI 极光背景 · 物理水波上下文试管 · 变色星空推理滑条 · 四只像素萌宠</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/DSH-Plugin%20v3.1.1-69C3FF?style=flat-square" alt="DSH Plugin v3.1.1" />
+    <img src="https://img.shields.io/badge/DSH-Plugin%20v3.2.0-69C3FF?style=flat-square" alt="DSH Plugin v3.2.0" />
     <img src="https://img.shields.io/badge/License-GPL--3.0--only-2563EB?style=flat-square" alt="GPL-3.0-only" />
   </p>
   <img src="docs/preview.svg" width="100%" alt="DSH Antigravity Prism Preview" />
@@ -13,14 +13,18 @@
 
 ## ✨ 特性亮点 (Features)
 
-- **Codex 柔和光学配色 & 温润彩虹字体**
-  - 内置 **Codex 星夜 (`Codex Dusk`)**、**黑曜棱镜 (`Obsidian Prism`)**、**东京夜谱 (`Tokyo Night`)**、**摩卡丝绒 (`Catppuccin Mocha`)** 4 套深色配色与暖纸白浅色模式。
-  - 采用 `color-mix(in oklab, ...)` 柔光混色工艺（灵感来自 [Woodfish-Theme](https://github.com/woodfishhhh/Woodfish-Theme)），支持流动光谱 / 静谧虹彩 / 仅标题折射 / 关闭四种模式，同时完整保护行内代码、链接与引用芯片的清晰可读。
-- **WebGL2 AI 地平线极光 + 交互式字符矩阵波纹**
+- **烟熏黑曜切面 & 温润彩虹字体**
+  - 默认内置 **黑曜棱镜 (`Obsidian Prism`)**、**Codex 星夜 (`Codex Dusk`)**、**东京夜谱 (`Tokyo Night`)**、**摩卡丝绒 (`Catppuccin Mocha`)** 4 套深色配色与暖纸白浅色模式。
+  - 所有用户气泡、输入框、卡片与浮层采用 **1px 顶部镜面高光 + 垂直玻璃反光 + 深空投影**；支持 `color-mix(in oklab, ...)` 柔光彩虹字（含流动光谱 / 静谧虹彩 / 仅标题折射 / 关闭），并完整保护行内代码、链接与引用芯片的清晰可读。
+- **全画幅 WebGL2 极光点阵 + 光学交互编排**
   - 集成 [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism) 的 `ripple-core.js` GPU 渲染引擎：
-    - 画面底部呈现随 AI 思考/流式状态呼吸浪涌的 **WebGL2 电离光谱极光**；
-    - 背景浮现交互式算法字符矩阵波纹，指针移动泛起光斑，点击空白处或 AI 开始回答时激起扩散水波纹；
-    - 输入框四周配备 **高 DPI 光标追踪棱镜流光边**，侧栏运行中会话显示旋转虹彩环与声呐扫描。
+    - 全画幅 **WebGL2 地平线电离极光与透视半调点阵** 自底部向上柔和漫射，半透明磨砂输入栏使极光清晰透出；
+    - 背景浮现交互式字符矩阵波纹，指针移动泛起光斑，点击空白处或 AI 开始回答时激起彩色扩散水波纹；
+    - 发送消息触发 **Conic 棱镜起飞光环** 与气泡焦散流光，生成中停止按钮化作 **旋转七彩棱镜轨道**，输入框四周配备 **高 DPI 光标追踪棱镜流光边**，侧栏选中与运行中会话采用发光垂直灯条与声呐扫描。
+- **原生 CSS Highlights 五级水墨流式吐字 & 代码块折叠**
+  - 支持基于 `CSS.highlights` 的零 DOM 包裹五级水墨流式淡入（在标题虹彩/纯色正文与思考块中平滑渐变涌现），超过 28 行的代码块自动提供磨砂折叠按钮与底部渐变遮罩。
+- **首页交互水晶棱镜 & 模型阵营发光星标**
+  - 新会话首页展示可微倾视差折射的 3D 棱镜背景与发光晶体标志；输入框模型选择按钮与菜单行自动显示对应阵营发光星标（Gemini 四角星与 `xhigh` 双轨光环、Claude 星芒、OpenAI 花环、DeepSeek 鲸鱼）。
 - **毛玻璃拉起动效 & Fluent 指针跟随柔光**
   - 覆写原生菜单、模型下拉与浮层的磨砂模糊与亚克力微噪点颗粒，打开时伴随柔和的弹簧拉起动效 (`cubic-bezier(0.22, 1, 0.36, 1)`)。
 - **24 节点物理水波上下文试管 & 实时遥测**
@@ -29,7 +33,7 @@
 - **模型菜单变色推理等级滑条**
   - 集成 [Microqian2th/dsh-codex-effort-slider](https://github.com/Microqian2th/dsh-codex-effort-slider)，直接改造原生模型菜单中的 **「推理等级 / Effort」** 行：从 `Off`（灰）到 `Low`（电光蓝）再到 `High / XHigh / Max`（蓝紫渐变与 22 颗错峰漂流星尘），右键滑条可自定义动画手感。
 - **4 只像素 AI 桌面伙伴**
-  - 集成 [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism) 的 `dual-mascot-rig.js` 像素引擎，仅保留 4 只大像素伙伴停驻在输入框上方：**Claude Clawd（小蟹）**、**Gemini（小紫猫）**、**Codex（白龙）**、**DeepSeek（喷水鲸鱼）**，支持自由漫步、点击互动、拖拽甩抛与叠叠乐。
+  - 集成 [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism) 的 `dual-mascot-rig.js` 像素引擎，仅保留 4 只大像素伙伴停驻在输入框上方：**Claude Clawd（小蟹）**、**Gemini（小紫猫）**、**Codex（白龙）**、**DeepSeek（喷水鲸鱼）**，支持自由漫步、点击互动、拖拽甩抛、叠叠乐与随输入框高光同步受光。
 
 ---
 
