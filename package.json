@@ -1,6 +1,6 @@
 {
   "name": "dsh-antigravity-prism",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "license": "GPL-3.0-only",
   "type": "module",
   "description": "DeepSeek Harness (DSH) optical prism theme with WebGL2 horizon aurora & matrix ripple field, Codex-calibrated pastel rainbow typography, frosted glass pull-up, Obsidian Prism physical water vial & 4 pixel mascots, and Codex color-shifting effort slider.",

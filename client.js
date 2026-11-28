@@ -12163,6 +12163,12 @@ window.__ModuleLoader__.load({
         '[role="menu"] [role="menuitemcheckbox"]',
         '[role="listbox"] [role="option"]',
         '[role="tree"] [role="treeitem"]',
+        '[data-sidebar-scrollport] nav button',
+        '[data-slot="sidebar.settings"] button',
+        '[data-dockkit-strip] [role="tab"]',
+        '[data-sidebar-right-guide-entry]',
+        '[data-files-row]',
+        '[data-files-navigator-row]',
         '.ap-preset-card',
       ].join(', ');
 
@@ -13666,6 +13672,285 @@ html:root:root body {
 [data-chat-flow-kind="assistant-step"] [data-variant="think"] {
   border-left: 1.5px solid color-mix(in srgb, ${p.accent} 40%, transparent);
   padding-left: 11px;
+}
+
+/* ─── Surrounding Chrome & Sidebars: Smoked Obsidian Glass + Atmospheric Auras ─── */
+
+/* 1. Left Sidebar Column: ambient top/bottom aura + prism brand + glass New Session CTA */
+:root:root body[data-ds-dark-theme] :has(> [data-sidebar-scrollport]) {
+  background-color: ${p.sidebar} !important;
+  background-image:
+    radial-gradient(240px 180px at 18% 0%, color-mix(in oklab, ${p.accent} 10%, transparent), transparent 72%),
+    radial-gradient(220px 200px at 85% 100%, color-mix(in oklab, ${p.accent3} 8.5%, transparent), transparent 76%);
+}
+
+:root:root body:not([data-ds-dark-theme]) :has(> [data-sidebar-scrollport]) {
+  background-image:
+    radial-gradient(240px 180px at 18% 0%, rgba(31, 95, 191, 0.055), transparent 72%),
+    radial-gradient(220px 200px at 85% 100%, rgba(123, 63, 196, 0.045), transparent 76%);
+}
+
+/* Sidebar Brand Mark Glow & Wordmark Gradient */
+:root:root body[data-ds-dark-theme] :has(> [data-sidebar-scrollport]) [data-window-drag] svg {
+  filter: drop-shadow(0 0 8px color-mix(in oklab, ${p.accent} 48%, transparent));
+}
+
+:root:root body[data-ds-dark-theme] :has(> [data-sidebar-scrollport]) [data-window-drag] [data-copy-version] > span:first-child,
+:root:root body[data-ds-dark-theme] :has(> [data-sidebar-scrollport]) [data-window-drag] span:has(> [data-copy-version]) {
+  background: linear-gradient(110deg, ${p.fg} 0%, ${p.accent} 52%, ${p.accent3} 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Sidebar Session Rows Subtle Hover Glass & Group Labels */
+:root:root body[data-ds-dark-theme] [role="tree"] [role="treeitem"][data-row-key^="session:"]:hover:not([aria-selected="true"]) {
+  background-color: rgba(255, 255, 255, 0.042);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-radius: var(--dsw-radius-md);
+}
+
+:root:root body[data-ds-dark-theme] [role="tree"] [role="treeitem"]:not([data-row-key^="session:"]) {
+  letter-spacing: 0.02em;
+}
+
+/* Left Sidebar New Session CTA Button */
+:root:root body[data-ds-dark-theme] :has(> [data-sidebar-scrollport]) > :has([data-slot="sidebar.session.action"]) button:not([data-sidebar-toggle]) {
+  background-color: color-mix(in oklab, ${p.layer1} 82%, transparent) !important;
+  background-image: linear-gradient(174deg, rgba(255, 255, 255, 0.06), rgba(92, 198, 252, 0.04) 48%, transparent) !important;
+  border: 0.5px solid rgba(218, 228, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 6px 18px -8px rgba(0, 0, 0, 0.58);
+  transition: transform 0.14s cubic-bezier(0.34, 1.4, 0.64, 1), border-color 0.16s ease, box-shadow 0.18s ease, background-color 0.16s ease;
+}
+
+:root:root body[data-ds-dark-theme] :has(> [data-sidebar-scrollport]) > :has([data-slot="sidebar.session.action"]) button:not([data-sidebar-toggle]):hover {
+  border-color: color-mix(in oklab, ${p.accent} 48%, rgba(255, 255, 255, 0.2)) !important;
+  background-image: linear-gradient(174deg, color-mix(in oklab, ${p.accent} 14%, transparent), color-mix(in oklab, ${p.accent3} 8%, transparent) 60%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 16px -4px color-mix(in oklab, ${p.accent} 34%, transparent),
+    0 8px 20px -8px rgba(0, 0, 0, 0.62);
+}
+
+:has(> [data-sidebar-scrollport]) > :has([data-slot="sidebar.session.action"]) button:not([data-sidebar-toggle]):active {
+  transform: scale(0.975);
+}
+
+/* Sidebar Pinned Navigation & Footer Settings Pills */
+[data-sidebar-scrollport] nav button,
+[data-slot="sidebar.settings"] button {
+  position: relative;
+  border-radius: var(--dsw-radius-md);
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+
+[data-sidebar-scrollport] nav button[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.068) !important;
+  background-image: radial-gradient(65% 135% at 0% 50%, color-mix(in oklab, ${p.accent} 15%, transparent), transparent 72%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  font-weight: 500;
+}
+
+[data-sidebar-scrollport] nav button[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, ${p.accent}, ${p.accent3});
+  box-shadow: 0 0 8px color-mix(in oklab, ${p.accent} 65%, transparent);
+}
+
+:has(> [data-sidebar-scrollport]) > :last-child {
+  padding-top: 6px;
+  border-top: 0.5px solid rgba(218, 228, 255, 0.065);
+}
+
+:root:root body:not([data-ds-dark-theme]) :has(> [data-sidebar-scrollport]) > :last-child {
+  border-top: 0.5px solid rgba(15, 23, 42, 0.08);
+}
+
+/* 2. Center Window Bevel & Top Conversation Header Glass */
+:root:root body[data-ds-dark-theme] :has(> [data-global-panel]) {
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 28px 42px -32px color-mix(in oklab, ${p.accent} 22%, transparent);
+}
+
+:root:root body[data-ds-dark-theme] div:has(> [data-conversation-header-leading]),
+:root:root body[data-ds-dark-theme] div:has(+ [data-conversation-content]) {
+  background: linear-gradient(180deg, color-mix(in oklab, ${p.layer1} 62%, transparent), color-mix(in oklab, ${p.base} 34%, transparent));
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border-bottom-color: transparent !important;
+  position: relative;
+}
+
+:root:root body[data-ds-dark-theme] div:has(> [data-conversation-header-leading])::after,
+:root:root body[data-ds-dark-theme] div:has(+ [data-conversation-content])::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(218, 228, 255, 0.11) 18%, color-mix(in oklab, ${p.accent} 32%, transparent) 50%, rgba(218, 228, 255, 0.11) 82%, transparent);
+}
+
+:root:root body[data-ds-dark-theme] [data-conversation-header-corner] button,
+:root:root body[data-ds-dark-theme] [data-conversation-header-leading] button {
+  border-radius: var(--dsw-radius-sm);
+  transition: background-color 0.14s ease, box-shadow 0.16s ease, color 0.14s ease;
+}
+
+:root:root body[data-ds-dark-theme] [data-conversation-header-corner] button:hover,
+:root:root body[data-ds-dark-theme] [data-conversation-header-leading] button:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+/* 3. Right Sidebar Panel, Dockkit Tab Strip, Starter Guide Cards & File Tree */
+:root:root body[data-ds-dark-theme] [data-rightbar-col],
+:root:root body[data-ds-dark-theme] [data-dockkit-host="dock"],
+:root:root body[data-ds-dark-theme] [data-dockkit-empty] {
+  background-color: ${p.sidebar} !important;
+  background-image:
+    radial-gradient(280px 220px at 95% 0%, color-mix(in oklab, ${p.accent3} 9%, transparent), transparent 74%),
+    radial-gradient(260px 220px at 10% 100%, color-mix(in oklab, ${p.accent} 8%, transparent), transparent 76%);
+}
+
+:root:root body:not([data-ds-dark-theme]) [data-rightbar-col],
+:root:root body:not([data-ds-dark-theme]) [data-dockkit-host="dock"],
+:root:root body:not([data-ds-dark-theme]) [data-dockkit-empty] {
+  background-image:
+    radial-gradient(260px 200px at 95% 0%, rgba(123, 63, 196, 0.045), transparent 74%),
+    radial-gradient(240px 200px at 10% 100%, rgba(31, 95, 191, 0.045), transparent 76%);
+}
+
+:root:root body[data-ds-dark-theme] [data-dockkit-host="dock"][data-dockkit-column="0"] > div {
+  border-left: 0.5px solid rgba(218, 228, 255, 0.11) !important;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+[data-dockkit-strip] {
+  padding-top: 8px;
+  padding-bottom: 4px;
+  border-bottom: 0.5px solid rgba(218, 228, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent);
+}
+
+:root:root body:not([data-ds-dark-theme]) [data-dockkit-strip] {
+  border-bottom: 0.5px solid rgba(15, 23, 42, 0.09);
+}
+
+[data-dockkit-strip] [role="tab"] {
+  border-radius: 8px !important;
+  transition: background-color 0.15s ease, box-shadow 0.16s ease, color 0.15s ease;
+}
+
+:root:root body[data-ds-dark-theme] [data-dockkit-strip] [role="tab"][aria-selected="true"] {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: ${p.fg} !important;
+}
+
+[data-dockkit-float] {
+  border-radius: 14px !important;
+  backdrop-filter: blur(20px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(155%) !important;
+  border: 1px solid rgba(218, 228, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 22px 54px -14px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Right Sidebar Empty Starter Cards (Files / Terminal / Browser / Changes) */
+:root:root body[data-ds-dark-theme] [data-sidebar-right-guide-entry] {
+  background-color: color-mix(in oklab, ${p.layer1} 82%, transparent) !important;
+  background-image: linear-gradient(174deg, rgba(255, 255, 255, 0.045), transparent 55%) !important;
+  border: 0.5px solid rgba(218, 228, 255, 0.11) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 8px 22px -12px rgba(0, 0, 0, 0.56);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.18s ease, background-color 0.16s ease;
+}
+
+:root:root body[data-ds-dark-theme] [data-sidebar-right-guide-entry]:hover {
+  transform: translateY(-1.5px);
+  border-color: color-mix(in oklab, ${p.accent} 42%, rgba(255, 255, 255, 0.16)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 18px -6px color-mix(in oklab, ${p.accent} 32%, transparent),
+    0 12px 26px -12px rgba(0, 0, 0, 0.65);
+}
+
+:root:root body:not([data-ds-dark-theme]) [data-sidebar-right-guide-entry] {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border: 0.5px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 18px -10px rgba(15, 23, 42, 0.12);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.18s ease;
+}
+
+:root:root body:not([data-ds-dark-theme]) [data-sidebar-right-guide-entry]:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(31, 95, 191, 0.35) !important;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 10px 22px -10px rgba(31, 95, 191, 0.18);
+}
+
+/* Files Tree & Recessed Search Well */
+[data-files-search] {
+  border-radius: 8px !important;
+  background: color-mix(in oklab, ${p.sidebar} 70%, #050609) !important;
+  border: 0.5px solid rgba(218, 228, 255, 0.10) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+:root:root body:not([data-ds-dark-theme]) [data-files-search] {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border: 0.5px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+[data-files-row],
+[data-files-navigator-row] {
+  border-radius: 7px !important;
+  transition: background-color 0.12s ease, box-shadow 0.14s ease;
+}
+
+/* 4. Glowing Laser Sash / Width Resize Strips */
+[data-width-handle]:hover::after,
+[data-width-handle][data-dragging]::after {
+  background: linear-gradient(
+    to bottom,
+    transparent calc(var(--dsh-width-handle-pointer-y, 50%) - 48px),
+    ${p.accent} calc(var(--dsh-width-handle-pointer-y, 50%) - 8px),
+    ${p.accent3} calc(var(--dsh-width-handle-pointer-y, 50%) + 8px),
+    transparent calc(var(--dsh-width-handle-pointer-y, 50%) + 48px)
+  ) !important;
+  box-shadow: 0 0 8px color-mix(in oklab, ${p.accent} 55%, transparent);
+}
+
+/* 5. Settings Dialog Two-Tone Obsidian Shell */
+:root:root body[data-ds-dark-theme] [data-shortcut-modal="settings"] {
+  border: 1px solid rgba(218, 228, 255, 0.11) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 26px 70px -16px rgba(0, 0, 0, 0.78) !important;
+}
+
+:root:root body[data-ds-dark-theme] [data-shortcut-modal="settings"] [role="tablist"] button[aria-selected="true"],
+:root:root body[data-ds-dark-theme] [data-shortcut-modal="settings"] nav button[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.075) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 /* Velvet Stream 5-Stage Highlight Colors */
