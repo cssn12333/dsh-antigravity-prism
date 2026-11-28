@@ -19,7 +19,7 @@ const bundle = `/* ════════════════════�
  *  Build: node scripts/build-client.mjs
  * ═══════════════════════════════════════════════════════════════════════════ */
 window.__ModuleLoader__.load({
-  id: 'antigravity-prism',
+  id: 'dsh-antigravity-prism',
   factory(require) {
     const __vendor = Object.create(null);
 

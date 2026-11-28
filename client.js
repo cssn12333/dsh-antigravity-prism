@@ -7,7 +7,7 @@
  *  Build: node scripts/build-client.mjs
  * ═══════════════════════════════════════════════════════════════════════════ */
 window.__ModuleLoader__.load({
-  id: 'antigravity-prism',
+  id: 'dsh-antigravity-prism',
   factory(require) {
     const __vendor = Object.create(null);
 
@@ -11459,9 +11459,9 @@ window.__ModuleLoader__.load({
     const mascotApi = __vendor.__agDualMascotRig || null;
     const codexEffortFactory = __vendor.codexEffortFactory || null;
 
-    const PLUGIN_ID = 'antigravity-prism';
+    const PLUGIN_ID = 'dsh-antigravity-prism';
     const BOOT_GLOBAL = '__ANTIGRAVITY_PRISM_BOOT__';
-    const LOCALE_NS = 'antigravity-prism';
+    const LOCALE_NS = 'dsh-antigravity-prism';
 
     const DEFAULTS = Object.freeze({
       enabled: true,
@@ -11757,8 +11757,8 @@ window.__ModuleLoader__.load({
 
     /* ─────────────── Bilingual Dictionaries ─────────────── */
     const LOCALE_ZH = {
-      'nav.title': 'Antigravity Prism',
-      'header.title': 'Antigravity Prism 棱镜主题',
+      'nav.title': 'DSH Antigravity Prism',
+      'header.title': 'DSH Antigravity Prism 棱镜主题',
       'header.subtitle': 'Codex 柔和配色、WebGL2 地平线极光与矩阵波纹动效、柔光彩虹字、毛玻璃拉起、物理水波上下文试管、菜单变色推理滑条与四只像素萌宠。',
       'status.live': '实时同步',
       'status.saving': '保存中…',
@@ -11889,8 +11889,8 @@ window.__ModuleLoader__.load({
     };
 
     const LOCALE_EN = {
-      'nav.title': 'Antigravity Prism',
-      'header.title': 'Antigravity Prism',
+      'nav.title': 'DSH Antigravity Prism',
+      'header.title': 'DSH Antigravity Prism',
       'header.subtitle': 'Codex-calibrated palette, WebGL2 horizon aurora & matrix ripple field, silky pastel rainbow text, frosted glass pull-up, physical water vial, color-shifting menu effort slider & 4 pixel mascots.',
       'status.live': 'Live sync',
       'status.saving': 'Saving…',
@@ -12902,7 +12902,9 @@ ${proseTargets.join(',\n')} {
 [data-chat-flow-kind="assistant-step"] [data-ref-chip],
 [data-chat-flow-kind="assistant-step"] [data-ref-chip] *,
 [data-chat-flow-kind="assistant-step"] mark,
+[data-chat-flow-kind="assistant-step"] mark *,
 [data-chat-flow-kind="assistant-step"] kbd,
+[data-chat-flow-kind="assistant-step"] kbd *,
 [data-chat-flow-kind="assistant-step"] button,
 [data-chat-flow-kind="assistant-step"] button *,
 [data-chat-flow-kind="assistant-step"] svg,
@@ -12915,34 +12917,44 @@ ${proseTargets.join(',\n')} {
   filter: none;
 }
 
-[data-chat-flow-kind="assistant-step"] [data-ref-chip] {
+[data-chat-flow-kind="assistant-step"] [data-ref-chip],
+[data-chat-flow-kind="assistant-step"] [data-ref-chip] * {
   -webkit-text-fill-color: var(--dsw-alias-state-business-primary);
   color: var(--dsw-alias-state-business-primary);
 }
 
-[data-chat-flow-kind="assistant-step"] :is(p, li, blockquote, td, th, h1, h2, h3, h4, h5, h6)${excludeSubtrees} a {
+[data-chat-flow-kind="assistant-step"] :is(p, li, blockquote, td, th, h1, h2, h3, h4, h5, h6)${excludeSubtrees} a,
+[data-chat-flow-kind="assistant-step"] :is(p, li, blockquote, td, th, h1, h2, h3, h4, h5, h6)${excludeSubtrees} a * {
   -webkit-text-fill-color: var(--prism-link);
   color: var(--prism-link);
   background-clip: border-box;
   -webkit-background-clip: border-box;
   background-image: none;
   animation: none;
+}
+
+[data-chat-flow-kind="assistant-step"] :is(p, li, blockquote, td, th, h1, h2, h3, h4, h5, h6)${excludeSubtrees} a {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--prism-link) 45%, transparent);
   text-underline-offset: 3px;
 }
 
-[data-chat-flow-kind="assistant-step"] :is(p, li, blockquote, td, th, h1, h2, h3, h4, h5, h6)${excludeSubtrees} :not(pre) > code {
+[data-chat-flow-kind="assistant-step"] code:not(pre code)${excludeSubtrees},
+[data-chat-flow-kind="assistant-step"] code:not(pre code)${excludeSubtrees} * {
   -webkit-text-fill-color: var(--prism-inline-code-fg);
   color: var(--prism-inline-code-fg);
-  background-color: var(--prism-inline-code-bg);
   background-image: none;
+  animation: none;
+  filter: none;
+}
+
+[data-chat-flow-kind="assistant-step"] code:not(pre code)${excludeSubtrees} {
+  background-color: var(--prism-inline-code-bg);
   background-clip: padding-box;
   -webkit-background-clip: padding-box;
   border: 1px solid var(--prism-inline-code-border);
   border-radius: 5px;
   padding: 1px 6px;
-  animation: none;
 }
 `);
       }

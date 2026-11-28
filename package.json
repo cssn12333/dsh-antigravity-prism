@@ -1,16 +1,26 @@
 {
-  "name": "antigravity-prism",
-  "version": "3.1.0",
+  "name": "dsh-antigravity-prism",
+  "version": "3.1.1",
   "license": "GPL-3.0-only",
   "type": "module",
-  "description": "Codex-calibrated prism theme for DeepSeek Harness with WebGL2 horizon aurora & matrix ripple field, Woodfish pastel rainbow typography, frosted glass pull-up, Obsidian Prism physical water vial & 4 pixel mascots, and Codex color-shifting effort slider.",
+  "description": "DeepSeek Harness (DSH) optical prism theme with WebGL2 horizon aurora & matrix ripple field, Codex-calibrated pastel rainbow typography, frosted glass pull-up, Obsidian Prism physical water vial & 4 pixel mascots, and Codex color-shifting effort slider.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-theme",
+    "antigravity-prism",
+    "obsidian-prism",
+    "codex",
+    "theme"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/cssn12333/antigravity-prism.git"
+    "url": "https://github.com/cssn12333/dsh-antigravity-prism.git"
   },
-  "homepage": "https://github.com/cssn12333/antigravity-prism#readme",
+  "homepage": "https://github.com/cssn12333/dsh-antigravity-prism#readme",
   "bugs": {
-    "url": "https://github.com/cssn12333/antigravity-prism/issues"
+    "url": "https://github.com/cssn12333/dsh-antigravity-prism/issues"
   },
   "main": "./index.js",
   "exports": {

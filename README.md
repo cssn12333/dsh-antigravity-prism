@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="icon.svg" width="84" height="84" alt="Antigravity Prism Icon" />
-  <h1>Antigravity Prism</h1>
+  <img src="icon.svg" width="84" height="84" alt="DSH Antigravity Prism Icon" />
+  <h1>DSH Antigravity Prism</h1>
   <p><strong>DeepSeek Harness (DSH) 原生光学棱镜主题 · WebGL2 AI 极光背景 · 物理水波上下文试管 · 变色星空推理滑条 · 四只像素萌宠</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/DSH-Plugin%20v3.1.0-69C3FF?style=flat-square" alt="Version 3.1.0" />
+    <img src="https://img.shields.io/badge/DSH-Plugin%20v3.1.1-69C3FF?style=flat-square" alt="DSH Plugin v3.1.1" />
     <img src="https://img.shields.io/badge/License-GPL--3.0--only-2563EB?style=flat-square" alt="GPL-3.0-only" />
   </p>
-  <img src="docs/preview.svg" width="100%" alt="Antigravity Prism Preview" />
+  <img src="docs/preview.svg" width="100%" alt="DSH Antigravity Prism Preview" />
 </div>
 
 ---
@@ -15,7 +15,7 @@
 
 - **Codex 柔和光学配色 & 温润彩虹字体**
   - 内置 **Codex 星夜 (`Codex Dusk`)**、**黑曜棱镜 (`Obsidian Prism`)**、**东京夜谱 (`Tokyo Night`)**、**摩卡丝绒 (`Catppuccin Mocha`)** 4 套深色配色与暖纸白浅色模式。
-  - 采用 `color-mix(in oklab, ...)` 柔光混色工艺（灵感来自 [Woodfish-Theme](https://github.com/woodfishhhh/Woodfish-Theme)），支持流动光谱 / 静谧虹彩 / 仅标题折射 / 关闭四种模式，阅读久看不刺眼。
+  - 采用 `color-mix(in oklab, ...)` 柔光混色工艺（灵感来自 [Woodfish-Theme](https://github.com/woodfishhhh/Woodfish-Theme)），支持流动光谱 / 静谧虹彩 / 仅标题折射 / 关闭四种模式，同时完整保护行内代码、链接与引用芯片的清晰可读。
 - **WebGL2 AI 地平线极光 + 交互式字符矩阵波纹**
   - 集成 [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism) 的 `ripple-core.js` GPU 渲染引擎：
     - 画面底部呈现随 AI 思考/流式状态呼吸浪涌的 **WebGL2 电离光谱极光**；
@@ -39,13 +39,13 @@
 
 ```bash
 # DSH Web
-dsh plugin --profile web add github:cssn12333/antigravity-prism
+dsh plugin --profile web add github:cssn12333/dsh-antigravity-prism
 
 # 或者克隆到本地后以 link 方式安装
-git clone https://github.com/cssn12333/antigravity-prism.git
+git clone https://github.com/cssn12333/dsh-antigravity-prism.git
 ```
 
-安装完成后，请**完全退出并重新启动 DeepSeek Harness**（或刷新/重启 `dsh web`）使客户端模块图与 Host Schema 生效。安装后可在 **设置 → Antigravity Prism** 中实时调节全部参数并保存。
+安装完成后，请**完全退出并重新启动 DeepSeek Harness**（或刷新/重启 `dsh web`）使客户端模块图与 Host Schema 生效。安装后可在 **设置 → DSH Antigravity Prism** 中实时调节全部参数并保存。
 
 ---
 
@@ -69,4 +69,4 @@ node --check client.js
 - **[Microqian2th/dsh-codex-effort-slider](https://github.com/Microqian2th/dsh-codex-effort-slider)** (`MIT`) — `vendor/codex-effort-slider.js`（DSH 原生模型菜单变色星空推理等级滑条）
 - **[woodfishhhh/Woodfish-Theme](https://github.com/woodfishhhh/Woodfish-Theme)** — 柔和彩虹渐变混色思路与磨砂拉起动效参考
 
-> 本项目为 DeepSeek Harness 社区独立插件，与 DeepSeek、Google LLC、Anthropic 或 OpenAI 无隶属或官方背书关系。
+> 本项目为 DeepSeek Harness (DSH) 社区独立插件，与 DeepSeek、Google LLC、Anthropic 或 OpenAI 无隶属或官方背书关系。

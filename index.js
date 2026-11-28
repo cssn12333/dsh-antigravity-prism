@@ -1,6 +1,6 @@
 import Schema from '@deepseek-ai/schemastery';
 
-export const name = 'antigravity-prism';
+export const name = 'dsh-antigravity-prism';
 
 export const inject = {
   optional: ['webserver', 'settings'],
