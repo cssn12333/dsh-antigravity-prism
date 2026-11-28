@@ -2,10 +2,6 @@ import Schema from '@deepseek-ai/schemastery';
 
 export const name = 'dsh-antigravity-prism';
 
-export const inject = {
-  optional: ['webserver', 'settings'],
-};
-
 const BOOT_GLOBAL = '__ANTIGRAVITY_PRISM_BOOT__';
 
 export const Config = Schema.object({
@@ -49,8 +45,13 @@ const PALETTE_BOOT_DARK_BG = {
   catppuccinMocha: '#1e1e2e',
 };
 
+function readField(raw, key) {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const val = raw[key];
+  return val && typeof val === 'object' && typeof val.get === 'function' ? val.get() : val;
+}
+
 function sanitizeConfig(raw) {
-  const s = raw && typeof raw === 'object' ? raw : {};
   const clamp = (v, min, max, fallback) => {
     const n = Number(v);
     return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
@@ -58,36 +59,42 @@ function sanitizeConfig(raw) {
   const palettes = ['codexDusk', 'obsidianPrism', 'tokyoNight', 'catppuccinMocha'];
   const modes = ['flow', 'static', 'headings', 'off'];
   const vibrancies = ['vivid', 'balanced', 'pastel'];
+  const g = (k) => readField(raw, k);
+  const en = g('enabled');
+  const pal = g('palette');
+  const rm = g('rainbowMode');
+  const rv = g('rainbowVibrancy');
+  const css = g('userCss');
   return {
-    enabled: s.enabled !== undefined ? Boolean(s.enabled) : true,
-    palette: palettes.includes(s.palette) ? s.palette : 'codexDusk',
-    rainbowMode: modes.includes(s.rainbowMode) ? s.rainbowMode : 'flow',
-    rainbowVibrancy: vibrancies.includes(s.rainbowVibrancy) ? s.rainbowVibrancy : 'balanced',
-    rainbowStrength: clamp(s.rainbowStrength, 20, 100, 60),
-    textGlow: s.textGlow !== undefined ? Boolean(s.textGlow) : false,
-    codeGlow: s.codeGlow !== undefined ? Boolean(s.codeGlow) : true,
-    frostedGlass: s.frostedGlass !== undefined ? Boolean(s.frostedGlass) : true,
-    glassReveal: s.glassReveal !== undefined ? Boolean(s.glassReveal) : true,
-    pointerReveal: s.pointerReveal !== undefined ? Boolean(s.pointerReveal) : true,
-    glassNoise: s.glassNoise !== undefined ? Boolean(s.glassNoise) : true,
-    glassBlur: clamp(s.glassBlur, 4, 40, 20),
-    glassOpacity: clamp(s.glassOpacity, 20, 95, 62),
-    spectralRing: s.spectralRing !== undefined ? Boolean(s.spectralRing) : true,
-    ambientAurora: s.ambientAurora !== undefined ? Boolean(s.ambientAurora) : true,
-    matrixRipple: s.matrixRipple !== undefined ? Boolean(s.matrixRipple) : true,
-    composerPrismRim: s.composerPrismRim !== undefined ? Boolean(s.composerPrismRim) : true,
-    streamCursor: s.streamCursor !== undefined ? Boolean(s.streamCursor) : true,
-    flowSpeed: clamp(s.flowSpeed, 4, 24, 12),
-    gradientAngle: clamp(s.gradientAngle, 0, 360, 120),
-    glowIntensity: clamp(s.glowIntensity, 0, 100, 52),
-    showTelemetryHud: s.showTelemetryHud !== undefined ? Boolean(s.showTelemetryHud) : true,
-    showEffortSwitcher: s.showEffortSwitcher !== undefined ? Boolean(s.showEffortSwitcher) : true,
-    petStage: s.petStage === 'off' ? 'off' : 'aboveComposer',
-    petCodex: s.petCodex !== undefined ? Boolean(s.petCodex) : true,
-    petGemini: s.petGemini !== undefined ? Boolean(s.petGemini) : true,
-    petClaude: s.petClaude !== undefined ? Boolean(s.petClaude) : true,
-    petDeepSeek: s.petDeepSeek !== undefined ? Boolean(s.petDeepSeek) : true,
-    userCss: typeof s.userCss === 'string' ? s.userCss.slice(0, 64 * 1024) : '',
+    enabled: en !== undefined ? Boolean(en) : true,
+    palette: palettes.includes(pal) ? pal : 'codexDusk',
+    rainbowMode: modes.includes(rm) ? rm : 'flow',
+    rainbowVibrancy: vibrancies.includes(rv) ? rv : 'balanced',
+    rainbowStrength: clamp(g('rainbowStrength'), 20, 100, 60),
+    textGlow: g('textGlow') !== undefined ? Boolean(g('textGlow')) : false,
+    codeGlow: g('codeGlow') !== undefined ? Boolean(g('codeGlow')) : true,
+    frostedGlass: g('frostedGlass') !== undefined ? Boolean(g('frostedGlass')) : true,
+    glassReveal: g('glassReveal') !== undefined ? Boolean(g('glassReveal')) : true,
+    pointerReveal: g('pointerReveal') !== undefined ? Boolean(g('pointerReveal')) : true,
+    glassNoise: g('glassNoise') !== undefined ? Boolean(g('glassNoise')) : true,
+    glassBlur: clamp(g('glassBlur'), 4, 40, 20),
+    glassOpacity: clamp(g('glassOpacity'), 20, 95, 62),
+    spectralRing: g('spectralRing') !== undefined ? Boolean(g('spectralRing')) : true,
+    ambientAurora: g('ambientAurora') !== undefined ? Boolean(g('ambientAurora')) : true,
+    matrixRipple: g('matrixRipple') !== undefined ? Boolean(g('matrixRipple')) : true,
+    composerPrismRim: g('composerPrismRim') !== undefined ? Boolean(g('composerPrismRim')) : true,
+    streamCursor: g('streamCursor') !== undefined ? Boolean(g('streamCursor')) : true,
+    flowSpeed: clamp(g('flowSpeed'), 4, 24, 12),
+    gradientAngle: clamp(g('gradientAngle'), 0, 360, 120),
+    glowIntensity: clamp(g('glowIntensity'), 0, 100, 52),
+    showTelemetryHud: g('showTelemetryHud') !== undefined ? Boolean(g('showTelemetryHud')) : true,
+    showEffortSwitcher: g('showEffortSwitcher') !== undefined ? Boolean(g('showEffortSwitcher')) : true,
+    petStage: g('petStage') === 'off' ? 'off' : 'aboveComposer',
+    petCodex: g('petCodex') !== undefined ? Boolean(g('petCodex')) : true,
+    petGemini: g('petGemini') !== undefined ? Boolean(g('petGemini')) : true,
+    petClaude: g('petClaude') !== undefined ? Boolean(g('petClaude')) : true,
+    petDeepSeek: g('petDeepSeek') !== undefined ? Boolean(g('petDeepSeek')) : true,
+    userCss: typeof css === 'string' ? css.slice(0, 64 * 1024) : '',
   };
 }
 
@@ -101,35 +108,24 @@ function serializeBootLiteral(obj) {
 }
 
 export function apply(ctx, config) {
-  if (ctx.settings && typeof ctx.settings.configure === 'function') {
-    ctx.settings.configure({ auto: false }, ctx.fiber);
-  }
-
-  let current = sanitizeConfig(config);
-
-  ctx.on('config', (next) => {
-    current = sanitizeConfig(next);
+  ctx.inject(['settings'], (child) => {
+    child.effect(() => child.settings.configure({ auto: false }, ctx.fiber));
   });
 
-  if (ctx.webserver && typeof ctx.webserver.injectIndex === 'function') {
-    ctx.webserver.injectIndex(() => {
-      const snap = current;
-      const table = [
-        {
-          kind: 'script',
-          placement: 'head',
-          text: `globalThis[${JSON.stringify(BOOT_GLOBAL)}]=${serializeBootLiteral(snap)};`,
-        },
-      ];
-      if (snap.enabled) {
-        const darkBg = PALETTE_BOOT_DARK_BG[snap.palette] || PALETTE_BOOT_DARK_BG.codexDusk;
-        table.push({
-          kind: 'script',
-          placement: 'body',
-          text: `(()=>{const b=document.body;if(!b)return;const d=b.hasAttribute('data-ds-dark-theme');const s=document.createElement('style');s.id='antigravity-prism-boot';s.textContent=d?'body[data-ds-dark-theme]{background-color:${darkBg}}':'body:not([data-ds-dark-theme]){background-color:#faf9f6}';document.head.appendChild(s);})();`,
-        });
-      }
-      return table;
+  ctx.on('webserver/index-inject', (table) => {
+    const snap = sanitizeConfig(config);
+    table.push({
+      kind: 'script',
+      placement: 'head',
+      text: `globalThis[${JSON.stringify(BOOT_GLOBAL)}]=${serializeBootLiteral(snap)};`,
     });
-  }
+    if (snap.enabled) {
+      const darkBg = PALETTE_BOOT_DARK_BG[snap.palette] || PALETTE_BOOT_DARK_BG.codexDusk;
+      table.push({
+        kind: 'script',
+        placement: 'body',
+        text: `(()=>{const b=document.body;if(!b)return;const d=b.hasAttribute('data-ds-dark-theme');const s=document.createElement('style');s.id='antigravity-prism-boot';s.textContent=d?'body[data-ds-dark-theme]{background-color:${darkBg}}':'body:not([data-ds-dark-theme]){background-color:#faf9f6}';document.head.appendChild(s);})();`,
+      });
+    }
+  });
 }
