@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <defs>
+    <linearGradient id="ap2-bg" x1="20" y1="16" x2="620" y2="284" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131722" />
+      <stop offset="55%" stop-color="#161B26" />
+      <stop offset="100%" stop-color="#1C2333" />
+    </linearGradient>
+    <linearGradient id="ap2-pastel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F5A6D1" />
+      <stop offset="20%" stop-color="#F7BC9B" />
+      <stop offset="40%" stop-color="#95E8AF" />
+      <stop offset="62%" stop-color="#86E5F5" />
+      <stop offset="82%" stop-color="#95C2FF" />
+      <stop offset="100%" stop-color="#C4A8FF" />
+    </linearGradient>
+    <linearGradient id="ap2-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B78AFF" />
+      <stop offset="35%" stop-color="#69C3FF" />
+      <stop offset="70%" stop-color="#3CEC85" />
+      <stop offset="100%" stop-color="#EACD61" />
+    </linearGradient>
+    <linearGradient id="ap2-gem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7AA2F7" />
+      <stop offset="50%" stop-color="#38E4FF" />
+      <stop offset="100%" stop-color="#C084FC" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer rounded window readable in both light and dark UI -->
+  <rect x="16" y="14" width="608" height="272" rx="20" fill="url(#ap2-bg)" stroke="#384461" stroke-width="1.5" />
+
+  <!-- Subtle Codex Dusk aurora lobes -->
+  <ellipse cx="140" cy="80" rx="90" ry="56" fill="#B78AFF" fill-opacity="0.07" />
+  <ellipse cx="500" cy="210" rx="110" ry="60" fill="#69C3FF" fill-opacity="0.06" />
+
+  <!-- Left optical prism dispersion -->
+  <line x1="36" y1="136" x2="96" y2="152" stroke="#D5DCE8" stroke-width="2" stroke-opacity="0.65" stroke-linecap="round" />
+  <line x1="145" y1="142" x2="210" y2="108" stroke="#B78AFF" stroke-width="1.8" stroke-opacity="0.7" stroke-linecap="round" />
+  <line x1="147" y1="149" x2="212" y2="140" stroke="#69C3FF" stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" />
+  <line x1="149" y1="156" x2="212" y2="172" stroke="#3CEC85" stroke-width="1.8" stroke-opacity="0.68" stroke-linecap="round" />
+  <line x1="151" y1="163" x2="208" y2="202" stroke="#EACD61" stroke-width="1.8" stroke-opacity="0.62" stroke-linecap="round" />
+  <polygon points="120,88 74,196 120,196" fill="#B78AFF" fill-opacity="0.22" />
+  <polygon points="120,88 166,196 120,196" fill="#69C3FF" fill-opacity="0.22" />
+  <polygon points="120,88 74,196 166,196" stroke="url(#ap2-accent)" stroke-width="1.5" stroke-linejoin="round" />
+
+  <!-- Right preview frame -->
+  <rect x="224" y="32" width="378" height="236" rx="14" fill="#131722" stroke="#2D374F" stroke-width="1.2" />
+
+  <!-- Sidebar with spinning prism ring -->
+  <rect x="234" y="42" width="84" height="216" rx="10" fill="#10141E" />
+  <rect x="242" y="52" width="68" height="22" rx="6" fill="#1C2333" stroke="url(#ap2-accent)" stroke-width="1.4" />
+  <circle cx="252" cy="63" r="3" fill="#69C3FF" />
+  <rect x="260" y="61" width="40" height="4" rx="2" fill="#D5DCE8" fill-opacity="0.75" />
+  <rect x="242" y="82" width="68" height="18" rx="5" fill="#171D2B" />
+  <rect x="250" y="89" width="44" height="4" rx="2" fill="#737E96" fill-opacity="0.65" />
+  <rect x="242" y="106" width="68" height="18" rx="5" fill="#171D2B" />
+  <rect x="250" y="113" width="36" height="4" rx="2" fill="#737E96" fill-opacity="0.5" />
+
+  <!-- Silky pastel rainbow heading & prose -->
+  <rect x="334" y="48" width="160" height="9" rx="4.5" fill="url(#ap2-pastel)" />
+  <rect x="334" y="65" width="246" height="6.5" rx="3.2" fill="url(#ap2-pastel)" fill-opacity="0.88" />
+  <rect x="334" y="77" width="218" height="6.5" rx="3.2" fill="url(#ap2-pastel)" fill-opacity="0.82" />
+
+  <!-- Code block with top spectrum beam -->
+  <rect x="334" y="94" width="250" height="64" rx="9" fill="#111622" stroke="#2B354B" stroke-width="1" />
+  <rect x="334" y="94" width="250" height="2" rx="1" fill="url(#ap2-accent)" />
+  <rect x="346" y="107" width="34" height="5" rx="2.5" fill="#EACD61" />
+  <rect x="386" y="107" width="54" height="5" rx="2.5" fill="#69C3FF" />
+  <rect x="446" y="107" width="40" height="5" rx="2.5" fill="#F38CEC" />
+  <rect x="358" y="121" width="48" height="5" rx="2.5" fill="#3CEC85" />
+  <rect x="412" y="121" width="70" height="5" rx="2.5" fill="#FF955C" />
+  <rect x="346" y="135" width="66" height="5" rx="2.5" fill="#5E7299" />
+
+  <!-- 4 AI Companions perched above composer (Codex, Gemini, Claude, DeepSeek) -->
+  <!-- Codex mint octopus -->
+  <g transform="translate(362, 166) scale(0.85)">
+    <rect x="6" y="5" width="12" height="10" rx="5" fill="#3CEC85" />
+    <rect x="9" y="9" width="2" height="2.5" rx="1" fill="#0F172A" />
+    <rect x="13" y="9" width="2" height="2.5" rx="1" fill="#0F172A" />
+    <path d="M7 15v4M10 15v4M14 15v4M17 15v4" stroke="#3CEC85" stroke-width="2" stroke-linecap="round" />
+  </g>
+  <!-- Gemini twin star -->
+  <g transform="translate(414, 166) scale(0.85)">
+    <path d="M12 2.5C13 8 16 11 21.5 12C16 13 13 16 12 21.5C11 16 8 13 2.5 12C8 11 11 8 12 2.5Z" fill="url(#ap2-gem)" />
+    <circle cx="10" cy="12" r="1.1" fill="#0F172A" />
+    <circle cx="14" cy="12" r="1.1" fill="#0F172A" />
+  </g>
+  <!-- Claude terracotta buddy -->
+  <g transform="translate(466, 166) scale(0.85)">
+    <rect x="5" y="7" width="14" height="10" rx="4" fill="#E07A5F" />
+    <path d="M4 9L2 6M20 9L22 6M7 17v3M11 17v3M13 17v3M17 17v3" stroke="#E07A5F" stroke-width="2" stroke-linecap="round" />
+    <rect x="8.5" y="10.5" width="2" height="2.5" rx="1" fill="#1E1B18" />
+    <rect x="13.5" y="10.5" width="2" height="2.5" rx="1" fill="#1E1B18" />
+  </g>
+  <!-- DeepSeek blue whale -->
+  <g transform="translate(518, 166) scale(0.85)">
+    <path d="M4 13C4 9.2 7.5 6.5 12 6.5C16.2 6.5 19 9 19.5 12.5C21 12 22 11 22.5 9.8C22.8 12.5 21.8 14.5 19.5 15.5C18.5 18 15.6 19.5 12 19.5C7.4 19.5 4 16.8 4 13Z" fill="#69C3FF" />
+    <circle cx="9" cy="12.2" r="1.2" fill="#0F172A" />
+  </g>
+
+  <!-- Composer card with Effort switcher pill & primary send button -->
+  <rect x="334" y="188" width="250" height="44" rx="12" fill="#1C2333" stroke="#69C3FF" stroke-opacity="0.45" stroke-width="1.2" />
+  <rect x="346" y="198" width="90" height="5" rx="2.5" fill="#99A3B8" fill-opacity="0.55" />
+  <!-- Mini effort pill bar -->
+  <rect x="448" y="211" width="96" height="14" rx="5" fill="#232B3D" stroke="#3B4763" stroke-width="0.8" />
+  <circle cx="458" cy="218" r="2.5" fill="#3CEC85" />
+  <circle cx="478" cy="218" r="2.5" fill="#69C3FF" />
+  <circle cx="498" cy="218" r="2.5" fill="#B78AFF" />
+  <circle cx="518" cy="218" r="2.5" fill="#EACD61" />
+  <circle cx="566" cy="216" r="9" fill="#4F46E5" />
+
+  <!-- Bottom telemetry dock pills (speed, usage, context ring) -->
+  <rect x="352" y="240" width="68" height="14" rx="5" fill="#1C2333" stroke="#313C55" stroke-width="0.8" />
+  <circle cx="361" cy="247" r="2.5" fill="#3CEC85" />
+  <rect x="368" y="245" width="42" height="4" rx="2" fill="#99A3B8" fill-opacity="0.7" />
+  <rect x="428" y="240" width="76" height="14" rx="5" fill="#1C2333" stroke="#313C55" stroke-width="0.8" />
+  <circle cx="437" cy="247" r="2.5" fill="#69C3FF" />
+  <rect x="444" y="245" width="50" height="4" rx="2" fill="#99A3B8" fill-opacity="0.7" />
+  <rect x="512" y="240" width="52" height="14" rx="5" fill="#1C2333" stroke="#313C55" stroke-width="0.8" />
+  <circle cx="523" cy="247" r="4" stroke="#69C3FF" stroke-width="1.8" />
+  <rect x="532" y="245" width="24" height="4" rx="2" fill="#99A3B8" fill-opacity="0.7" />
+</svg>

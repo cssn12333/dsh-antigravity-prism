@@ -1,0 +1,28 @@
+Antigravity Prism — DeepSeek Harness Optical Theme, WebGL2 Aura & Matrix Field, Water Vial, Effort Slider & Pixel Mascots
+Modified & integrated for DeepSeek Harness on 2026-11-28.
+
+================================================================================
+1. LICENSE & UPSTREAM ATTRIBUTION (GPL-3.0-only + Section 7)
+================================================================================
+
+This plugin is licensed under the GNU General Public License v3.0 (GPL-3.0-only).
+See `LICENSE` for the full license text and `THIRD_PARTY_NOTICES.md` for full
+upstream copyright notices.
+
+It incorporates and adapts open-source modules from:
+
+  - Project: Obsidian Prism (dual-mascot-rig.js, vial-core.js, ripple-core.js)
+    Author:  RMvdesi
+    Source:  https://github.com/RMvdesi/obsidian-prism
+    License: GPL-3.0-only (with Section 7 attribution notices preserved)
+
+  - Project: dsh-codex-effort-slider (codex-effort-slider.js)
+    Author:  Microqian2th
+    Source:  https://github.com/Microqian2th/dsh-codex-effort-slider
+    License: MIT License
+
+  - Aesthetic & palette inspiration:
+    Woodfish-Theme (https://github.com/woodfishhhh/Woodfish-Theme)
+
+This is an independent community theme/UI plugin for DeepSeek Harness and is not
+endorsed by or affiliated with RMvdesi, Google LLC, Anthropic, OpenAI, or DeepSeek.

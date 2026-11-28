@@ -1,0 +1,54 @@
+{
+  "name": "antigravity-prism",
+  "version": "3.1.0",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "description": "Codex-calibrated prism theme for DeepSeek Harness with WebGL2 horizon aurora & matrix ripple field, Woodfish pastel rainbow typography, frosted glass pull-up, Obsidian Prism physical water vial & 4 pixel mascots, and Codex color-shifting effort slider.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cssn12333/antigravity-prism.git"
+  },
+  "homepage": "https://github.com/cssn12333/antigravity-prism#readme",
+  "bugs": {
+    "url": "https://github.com/cssn12333/antigravity-prism/issues"
+  },
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./icon": "./icon.svg",
+    "./assets/*": "./docs/*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "icon": "./icon.svg",
+      "locales": {
+        "en": "./locale/en.json",
+        "zh": "./locale/zh.json"
+      },
+      "detail": {
+        "en": "./docs/DETAIL.md",
+        "zh": "./docs/DETAIL.zh.md"
+      }
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  }
+}
