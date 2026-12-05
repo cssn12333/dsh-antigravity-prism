@@ -126,9 +126,10 @@ export function apply(ctx, config) {
     if (snap.enabled) {
       const darkBg = PALETTE_BOOT_DARK_BG[snap.palette] || PALETTE_BOOT_DARK_BG.obsidianPrism;
       table.push({
-        kind: 'script',
-        placement: 'body',
-        text: `(()=>{const b=document.body;if(!b)return;const d=b.hasAttribute('data-ds-dark-theme');const s=document.createElement('style');s.id='antigravity-prism-boot';s.textContent=d?'body[data-ds-dark-theme]{background-color:${darkBg}}':'body:not([data-ds-dark-theme]){background-color:#faf9f6}';document.head.appendChild(s);})();`,
+        kind: 'style',
+        text: `:root{background-color:light-dark(#fbfaf7,${darkBg})}
+body[data-ds-dark-theme],:root:has(>body[data-ds-dark-theme]){background-color:var(--dsw-alias-bg-base,${darkBg})}
+:root[data-ds-theme-source]>body:not([data-ds-dark-theme]){background-color:var(--dsw-alias-bg-base,#fbfaf7)}`,
       });
     }
   });

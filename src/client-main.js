@@ -1031,7 +1031,7 @@
     function startLiftoffController(runtime) {
       if (typeof document === 'undefined' || typeof window === 'undefined') return () => {};
       let disposed = false;
-      let veil = null;
+      let ring = null;
       let mo = null;
       let lastBubble = null;
       let lastSendAt = 0;
@@ -1043,20 +1043,18 @@
         if (disposed || isReduced() || !card || !document.body) return;
         const rect = card.getBoundingClientRect();
         if (rect.width < 20 || rect.height < 12) return;
-        if (!veil || !veil.isConnected) {
-          veil = document.createElement('div');
-          veil.className = 'ap-liftoff-veil';
-          veil.setAttribute('aria-hidden', 'true');
-          document.body.appendChild(veil);
-        }
-        const ring = document.createElement('div');
-        ring.className = 'ap-liftoff-ring';
-        ring.style.left = `${Math.round(rect.left + rect.width * 0.5)}px`;
-        ring.style.top = `${Math.round(rect.top + 8)}px`;
-        veil.appendChild(ring);
+        ring?.remove();
+        const nextRing = document.createElement('div');
+        nextRing.className = 'ap-liftoff-ring';
+        nextRing.setAttribute('aria-hidden', 'true');
+        nextRing.style.left = `${Math.round(rect.left + rect.width * 0.5)}px`;
+        nextRing.style.top = `${Math.round(rect.top + 8)}px`;
+        document.body.appendChild(nextRing);
+        ring = nextRing;
         const tid = setTimeout(() => {
           timers.delete(tid);
-          try { ring.remove(); } catch { /* ignore */ }
+          nextRing.remove();
+          if (ring === nextRing) ring = null;
         }, 580);
         timers.add(tid);
       };
@@ -1066,7 +1064,6 @@
         if (!snap.settings.enabled || !snap.settings.spectralRing) return;
         lastSendAt = Date.now();
         spawnRingAtCard(card);
-        runtime.triggerLiftoff();
       };
 
       const onClick = (e) => {
@@ -1115,7 +1112,7 @@
         try { mo?.disconnect(); } catch { /* ignore */ }
         for (const t of timers) clearTimeout(t);
         timers.clear();
-        try { veil?.remove(); } catch { /* ignore */ }
+        ring?.remove();
       };
     }
 
@@ -1451,7 +1448,7 @@
 @keyframes ap-liftoff-ring {
   0%   { opacity: 0; transform: translate3d(0, 4px, 0) scale(0.28); }
   22%  { opacity: 0.94; }
-  100% { opacity: 0; transform: translate3d(0, -18px, 0) scale(2.4); }
+  100% { opacity: 0; transform: translate3d(0, -18px, 0) scale(1.6); }
 }
 
 @keyframes ap-caustic-sweep {
@@ -2595,6 +2592,7 @@ html:root:root body {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  contain: paint;
 }
 .ap-matrix-canvas {
   position: absolute;
@@ -2614,8 +2612,8 @@ html:root:root body {
   pointer-events: none;
   z-index: 0;
 }
-body[data-ds-dark-theme] .ap-horizon-canvas {
-  mix-blend-mode: screen;
+.ap-stage-backdrop canvas[data-ap-context-lost] {
+  visibility: hidden;
 }
 .ap-hero-prism-wrap {
   position: absolute;
@@ -2678,16 +2676,10 @@ body:not([data-ds-dark-theme]) .ap-hero-prism-svg { opacity: 0.26; }
 .ap-model-glyph[data-tier="xhigh"] { filter: drop-shadow(0 0 5px rgba(167, 139, 250, 0.65)); }
 .ap-model-glyph svg { display: block; overflow: visible; }
 
-/* Liftoff Shockwave Veil */
-.ap-liftoff-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  pointer-events: none;
-  overflow: hidden;
-}
+/* Liftoff shockwave, confined to the animated ring */
 .ap-liftoff-ring {
-  position: absolute;
+  position: fixed;
+  z-index: 45;
   width: 320px;
   height: 320px;
   margin: -160px 0 0 -160px;
@@ -3110,7 +3102,6 @@ body:not([data-ds-dark-theme]) .ap-mini-vial {
         this.codeFoldDispose = null;
         this.listeners = new Set();
         this.rimListeners = new Set();
-        this.liftoffListeners = new Set();
         this.runningSessions = new Map();
         this.cleanups = [];
         this.disposed = false;
@@ -3169,17 +3160,6 @@ body:not([data-ds-dark-theme]) .ap-mini-vial {
           try { fn(this.lastRimState); } catch { /* ignore */ }
         }
         return () => { this.rimListeners.delete(fn); };
-      }
-
-      triggerLiftoff() {
-        for (const fn of [...this.liftoffListeners]) {
-          try { fn(); } catch { /* ignore */ }
-        }
-      }
-
-      subscribeLiftoff(fn) {
-        this.liftoffListeners.add(fn);
-        return () => { this.liftoffListeners.delete(fn); };
       }
 
       isDarkTheme() {
@@ -3521,7 +3501,6 @@ body:not([data-ds-dark-theme]) .ap-mini-vial {
         }
         this.listeners.clear();
         this.rimListeners.clear();
-        this.liftoffListeners.clear();
       }
     }
 
@@ -4243,7 +4222,7 @@ body:not([data-ds-dark-theme]) .ap-mini-vial {
           running: snap.anyRunning,
         };
 
-        const prevRunningRef = React.useRef(false);
+        const prevRunningRef = React.useRef(snap.anyRunning);
         React.useEffect(() => {
           if (snap.anyRunning && !prevRunningRef.current && burstTriggerRef.current) {
             burstTriggerRef.current('liftoff');
@@ -4260,6 +4239,14 @@ body:not([data-ds-dark-theme]) .ap-mini-vial {
           const matrixCv = matrixCanvasRef.current;
           const horizonCv = horizonCanvasRef.current;
           if (!containerEl) return;
+          const canvases = [matrixCv, horizonCv].filter(Boolean);
+          const onContextLost = (event) => {
+            event.currentTarget.setAttribute('data-ap-context-lost', '');
+          };
+          const onContextRestored = (event) => {
+            event.currentTarget.removeAttribute('data-ap-context-lost');
+            startLoop();
+          };
 
           let disposed = false;
           let rafId = 0;
@@ -4348,10 +4335,6 @@ body:not([data-ds-dark-theme]) .ap-mini-vial {
               }
             }
           };
-
-          const unsubLiftoff = runtime.subscribeLiftoff(() => {
-            burstTriggerRef.current?.('liftoff');
-          });
 
           const onPointerMove = (e) => {
             const heroWrap = wrapEl.querySelector('.ap-hero-prism-wrap');
@@ -4520,6 +4503,10 @@ body:not([data-ds-dark-theme]) .ap-mini-vial {
             }
           };
 
+          for (const canvas of canvases) {
+            canvas.addEventListener('webglcontextlost', onContextLost);
+            canvas.addEventListener('webglcontextrestored', onContextRestored);
+          }
           rebuildSize();
           if (typeof ResizeObserver === 'function') {
             ro = new ResizeObserver(() => {
@@ -4546,7 +4533,6 @@ body:not([data-ds-dark-theme]) .ap-mini-vial {
 
           return () => {
             disposed = true;
-            unsubLiftoff();
             burstTriggerRef.current = null;
             if (rafId) window.cancelAnimationFrame(rafId);
             if (tideTimer) window.clearTimeout(tideTimer);
@@ -4555,11 +4541,16 @@ body:not([data-ds-dark-theme]) .ap-mini-vial {
             containerEl.removeEventListener('pointerdown', onPointerDown);
             document.removeEventListener('visibilitychange', onVisibility);
             window.removeEventListener('focus', startLoop);
+            for (const canvas of canvases) {
+              canvas.removeEventListener('webglcontextlost', onContextLost);
+              canvas.removeEventListener('webglcontextrestored', onContextRestored);
+              canvas.removeAttribute('data-ap-context-lost');
+            }
             try { ro?.disconnect(); } catch { /* ignore */ }
             try { field?.dispose?.(); } catch { /* ignore */ }
             try { glow?.dispose?.(); } catch { /* ignore */ }
           };
-        }, [snap.settings.ambientAurora, snap.settings.matrixRipple, hero]);
+        }, [snap.settings.ambientAurora, snap.settings.matrixRipple]);
 
         const uid = React.useId ? React.useId().replace(/[^a-zA-Z0-9_-]/g, '') : 'hero';
         const beamId = `ap-hero-beam-${uid}`;
